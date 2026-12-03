@@ -33,12 +33,12 @@ set $up k
 set $right l
 
 # Your preferred terminal emulator
-set $term foot
+set $term kitty
 
 # Your preferred application launcher
 set $menu "rofi -show run -show-icons"
 
-set $filemanager dolphin
+set $filemanager thunar
 
 ### Output configuration
 #
@@ -274,6 +274,9 @@ bindsym $mod+r mode "resize"
     bindsym Ctrl+Print        exec ~/.local/bin/screenshot.sh output
     bindsym Ctrl+Shift+Print  exec ~/.local/bin/screenshot.sh all
 
+    # Teleprompter
+    bindsym --release Shift_R exec pkill -USR1 -f '^(/usr/bin/)?python3[0-9.]* /home/switch/.uni/thesis/teleprompter/main[.]py'
+    bindsym --release Control_R exec pkill -USR2 -f '^(/usr/bin/)?python3[0-9.]* /home/switch/.uni/thesis/teleprompter/main[.]py'
 
 #
 # Status Bar:
@@ -311,6 +314,6 @@ for_window [class=".*"] floating enable
 
 # Exceptions: tile these instead
 for_window [app_id="firefox"] floating disable
-for_window [app_id="foot"] floating disable
+for_window [app_id="kitty"] floating disable
 
 include /etc/sway/config.d/*

@@ -67,6 +67,16 @@ alias grep='grep --color=auto'
 alias wine='env -u DISPLAY wine'        # use Wayland
 alias winecfg='env -u DISPLAY winecfg'
 
+# Use kitten ssh when running inside kitty
+if [[ "$TERM" == "xterm-kitty" ]]; then
+  alias ssh="kitten ssh"
+fi
+
+# Git history tree TUI
+if (( $+commands[serie] )); then
+  alias glg='serie'
+fi
+
 # Dotfiles (bare repo)
 alias config="/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME"
 
@@ -78,3 +88,7 @@ bindkey '^[[1;5D' backward-word         # Ctrl+Left
 bindkey '^[[3~'   delete-char           # Delete
 bindkey '^[[H'    beginning-of-line     # Home
 bindkey '^[[F'    end-of-line           # End
+
+# >>> railway initialize >>>
+source "$HOME/.railway/env"
+# <<< railway initialize <<<
