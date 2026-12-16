@@ -90,5 +90,5 @@ bindkey '^[[H'    beginning-of-line     # Home
 bindkey '^[[F'    end-of-line           # End
 
 # >>> railway initialize >>>
-source "$HOME/.railway/env"
+[[ -f "$HOME/.railway/env" ]] && source "$HOME/.railway/env"
 # <<< railway initialize <<<
