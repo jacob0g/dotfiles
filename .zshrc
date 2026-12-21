@@ -1,8 +1,8 @@
 # -- Environment --
 
 typeset -U path   # keep PATH free of duplicates
+path=($HOME/.local/bin $path)
 path+=(
-    $HOME/.local/bin          # pipx
     $HOME/can-utils
     /opt/ozone
     /opt/JLink

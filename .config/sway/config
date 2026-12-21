@@ -4,6 +4,9 @@
 #
 # Read `man 5 sway` for a complete reference.
 
+xwayland disable
+exec xwayland-satellite :1
+
 set $gnome-schema org.gnome.desktop.interface
 
 exec_always {
